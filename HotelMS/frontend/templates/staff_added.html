@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Added Successfully</title>
+    <link rel="stylesheet" href="bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+</head>
+
+<body>
+    
+    <header>
+      <div id="nav-placeholder"></div>
+    </header>
+
+    <main class="container mt-5 py-4"> 
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                
+                <div class="alert alert-success text-center py-4 mb-5 shadow-sm" role="alert">
+                    <i class="fa-solid fa-user-check fa-3x mb-3"></i>
+                    <h1 class="alert-heading">Staff Member Added!</h1>
+                    <p class="lead mb-0">The new staff member has been successfully registered.</p>
+                </div>
+
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-4 p-md-5">
+
+                        <h3 class="mb-4 text-primary"><i class="fa-solid fa-clipboard-list me-2"></i> New Staff Details</h3>
+                        
+                        <div class="d-flex justify-content-between align-items-baseline mb-4 p-3 bg-primary text-white rounded">
+                            <h5 class="mb-0">System Staff ID:</h5>
+                            <h4 class="mb-0" id="staffId">S-8025</h4> 
+                        </div>
+                        
+                        <h4 class="mt-4 mb-3 text-secondary">Personnel Information</h4>
+                        <div class="table-responsive border rounded">
+                            <table class="table table-bordered table-striped mb-0">
+                                <tbody>
+                                    <tr>
+                                        <th style="width: 35%;">Full Name</th>
+                                        <td id="fullName">James T. Kirk</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Role</th>
+                                        <td id="staffRole">Maintenance</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Annual Salary</th>
+                                        <td id="staffSalary">$42,000.00</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Email</th>
+                                        <td id="staffEmail">james.kirk@hotel.com</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Phone</th>
+                                        <td id="staffPhone">(555) 789-0123</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Status</th>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <p class="text-muted mt-3 fst-italic">
+                            *The staff member's initial login credentials were set during the creation process.
+                        </p>
+
+                    </div>
+                </div>
+                <div class="text-center mt-5">
+                    <a href="staff_list.html" class="btn btn-lg btn-secondary">
+                        <i class="fa-solid fa-list-ul me-2"></i> View All Staff
+                    </a>
+                    <a href="add_staff.html" class="btn btn-lg btn-outline-primary ms-3">
+                        <i class="fa-solid fa-user-plus me-2"></i> Add Another Staff Member
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+    <div id="footer-placeholder"></div>
+
+    <script src="bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Function to load and inject HTML (for Navbar and Footer)
+      function includeHTML(file, targetId) {
+        fetch(file)
+          .then((response) => response.text())
+          .then((html) => {
+            document.getElementById(targetId).innerHTML = html;
+          });
+      }
+
+      // Load the Navbar
+      includeHTML("staff_navbar.html", "nav-placeholder");
+
+      // Load the Footer
+      includeHTML("footer.html", "footer-placeholder");
+    </script>
+</body>
+</html>

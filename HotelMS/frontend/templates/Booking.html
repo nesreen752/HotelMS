@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Home Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div id="nav-placeholder"></div>
+    </header>
+
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-7">
+          <div class="card shadow-sm p-4">
+            <h2 class="text-center mb-4">Book a Room</h2>
+            <form id="booking-form" action="submit_booking.php" method="POST">
+              <div class="mb-3">
+                <label for="fname" class="form-label">First Name</label>
+                <input
+                  id="fname"
+                  class="form-control"
+                  name="fname"
+                  type="text"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="lname" class="form-label">Last Name</label>
+                <input
+                  id="lname"
+                  class="form-control"
+                  name="lname"
+                  type="text"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input
+                  id="phone"
+                  class="form-control"
+                  name="phone"
+                  type="number"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input
+                  id="email"
+                  class="form-control"
+                  type="email"
+                  name="email"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="city" class="form-label">City</label>
+                <input
+                  id="city"
+                  class="form-control"
+                  name="city"
+                  type="text"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="state" class="form-label">State</label>
+                <input
+                  id="state"
+                  class="form-control"
+                  name="state"
+                  type="text"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="country" class="form-label">Country</label>
+                <input
+                  id="country"
+                  class="form-control"
+                  name="country"
+                  type="text"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="checkin" class="form-label">Check-in Date</label>
+                <input
+                  id="checkin"
+                  class="form-control"
+                  type="date"
+                  name="checkin"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="checkout" class="form-label">Check-out Date</label>
+                <input
+                  id="checkout"
+                  class="form-control"
+                  type="date"
+                  name="checkout"
+                  required
+                />
+              </div>
+
+              <div class="mb-4">
+                <label for="room_type" class="form-label">Room Type</label>
+                <select
+                  id="room_type"
+                  name="room_type"
+                  class="form-select"
+                  onchange="showRoomDetails(this.value)"
+                >
+                  <option value="" disabled selected>Select a room type</option>
+                  <option value="Single">Single</option>
+                  <option value="Double">Double</option>
+                  <option value="Suite">Suite</option>
+                </select>
+                <small id="price-per-night" class="form-text text-muted"
+                  >Select a room type to see details.</small
+                >
+              </div>
+
+              <div id="room-details-container" class="mt-4 mb-4"></div>
+              <div class="mb-4">
+                <label class="form-label d-block">Payment Method</label>
+
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="payment_method"
+                    id="payCredit"
+                    value="credit_card"
+                    required
+                  />
+                  <label class="form-check-label" for="payCredit">
+                    <i class="fa-solid fa-credit-card"></i> Credit/Debit Card
+                  </label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="payment_method"
+                    id="payPayPal"
+                    value="paypal"
+                    required
+                  />
+                  <label class="form-check-label" for="payPayPal">
+                    <i class="fa-brands fa-paypal"></i> PayPal
+                  </label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="payment_method"
+                    id="payHotel"
+                    value="pay_at_hotel"
+                    required
+                  />
+                  <label class="form-check-label" for="payHotel">
+                    <i class="fa-solid fa-hotel"></i> Pay at Hotel
+                  </label>
+                </div>
+              </div>
+              <div class="d-grid">
+                <button class="btn btn-primary" type="submit">Book Now</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="footer-placeholder"></div>
+
+    <script src="bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Function to load and inject HTML
+      function includeHTML(file, targetId) {
+        fetch(file)
+          .then((response) => response.text())
+          .then((html) => {
+            document.getElementById(targetId).innerHTML = html;
+          });
+      }
+
+      // Load the Navbar and Footer
+      includeHTML("home_navbar.html", "nav-placeholder");
+      includeHTML("footer.html", "footer-placeholder");
+
+      // --- START: Random Data Generation Logic ---
+
+      // Helper function to get a random Yes or No
+      function getRandomAmenity() {
+        return Math.random() < 0.5 ? "Yes" : "No";
+      }
+
+      // Function to generate random details for any given room type
+      function generateRandomDetails(roomType) {
+        // Generate a random ID (e.g., R-100 to R-999)
+        const randomId = `R-${Math.floor(Math.random() * 900) + 100}`;
+
+        // Assign a random price based on type range
+        let price;
+        if (roomType === "Single")
+          price = Math.floor(Math.random() * (200 - 100 + 1) + 100);
+        else if (roomType === "Double")
+          price = Math.floor(Math.random() * (350 - 200 + 1) + 200);
+        else if (roomType === "Suite")
+          price = Math.floor(Math.random() * (700 - 350 + 1) + 350);
+        else price = 0; // Default price if selection is somehow invalid
+
+        return {
+          id: randomId,
+          beds: Math.floor(Math.random() * 3) + 1, // Random beds between 1 and 3
+          price: price,
+          ac: getRandomAmenity(),
+          tv: getRandomAmenity(),
+          wifi: "Yes", // Assume WiFi is always available
+          shuttle: getRandomAmenity(),
+          concierge: getRandomAmenity(),
+          pool: getRandomAmenity(),
+          spa: getRandomAmenity(),
+          meeting: getRandomAmenity(),
+        };
+      }
+
+      // --- END: Random Data Generation Logic ---
+
+      // Function to display room details (now uses random data)
+      function showRoomDetails(roomType) {
+        const container = document.getElementById("room-details-container");
+        const priceDisplay = document.getElementById("price-per-night");
+
+        if (roomType === "") {
+          container.innerHTML = "";
+          priceDisplay.textContent = "Select a room type to see details.";
+          return;
+        }
+
+        const details = generateRandomDetails(roomType);
+
+        // Update the price display
+        priceDisplay.textContent = `Price: $${details.price} / night`;
+
+        // Generate the HTML table dynamically
+        const tableHTML = `
+          <div class="table-responsive border rounded shadow-sm">
+            <table class="table table-bordered table-hover text-center align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Beds</th>
+                  <th>AC</th>
+                  <th>TV</th>
+                  <th>WiFi</th>
+                  <th>Shuttle</th>
+                  <th>Concierge</th>
+                  <th>Pool</th>
+                  <th>Spa</th>
+                  <th>Meeting</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>${details.id}</td>
+                  <td>${roomType}</td>
+                  <td>${details.beds}</td>
+                  <td>${details.ac}</td>
+                  <td>${details.tv}</td>
+                  <td>${details.wifi}</td>
+                  <td>${details.shuttle}</td>
+                  <td>${details.concierge}</td>
+                  <td>${details.pool}</td>
+                  <td>${details.spa}</td>
+                  <td>${details.meeting}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        container.innerHTML = tableHTML;
+      }
+    </script>
+  </body>
+</html>

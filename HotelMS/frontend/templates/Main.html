@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cleaning Dashboard</title>
+    <link rel="stylesheet" href="bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    </head>
+  <body>
+    <header>
+      <div id="nav-placeholder"></div>
+    </header>
+
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="card p-4 shadow-sm">
+            <h2 class="text-center mb-4 card-title">Cleaning Dashboard</h2>
+
+            <p class="lead">Welcome, [Staff Name Placeholder]</p>
+            
+            <h4 class="mt-4">Current Tasks (3)</h4>
+            
+            <ul class="list-group list-group-flush"> 
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    Room 101 (Floor 1)
+                    <span class="badge bg-warning text-dark rounded-pill">Cleaning</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    Room 205 (Floor 2)
+                    <span class="badge bg-danger rounded-pill">Maintenance</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    Room 312 (Floor 3)
+                    <span class="badge bg-warning text-dark rounded-pill">Cleaning</span>
+                </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="footer-placeholder"></div>
+
+    <script src="bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Function to load and inject HTML
+      function includeHTML(file, targetId) {
+        fetch(file)
+          .then((response) => response.text())
+          .then((html) => {
+            document.getElementById(targetId).innerHTML = html;
+          });
+      }
+
+      // Load the Navbar
+      includeHTML("staff_navbar.html", "nav-placeholder");
+
+      // Load the Footer
+      includeHTML("footer.html", "footer-placeholder");
+    </script>
+  </body>
+</html>

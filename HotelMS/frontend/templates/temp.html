@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Home Page</title>
+    <link rel="stylesheet" href="bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div id="nav-placeholder"></div>
+    </header>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <script src="bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Function to load and inject HTML
+      function includeHTML(file, targetId) {
+        fetch(file)
+          .then((response) => response.text())
+          .then((html) => {
+            document.getElementById(targetId).innerHTML = html;
+          });
+      }
+
+      // Load the Navbar
+      includeHTML("staff_navbar.html", "nav-placeholder");
+
+      // Load the Footer
+      includeHTML("footer.html", "footer-placeholder");
+    </script>
+  </body>
+</html>

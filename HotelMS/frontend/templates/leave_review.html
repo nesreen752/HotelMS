@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Home Page</title>
+    <link rel="stylesheet" href="bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </head>
+  <body>
+    <header>
+      <div id="nav-placeholder"></div>
+    </header>
+
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="card p-4">
+            <h2 class="text-center mb-4">Leave a Review</h2>
+            <form action='submit_review.php' method='POST'>
+              
+              <div class="mb-3">
+                <label for="f_nameInput" class="form-label">First Name</label>
+                <input id="f_nameInput" class="form-control" name="f_name" type="text" required>
+              </div> 
+              <div class="mb-3">
+                <label for="l_nameInput" class="form-label">Last Name</label>
+                <input id="l_nameInput" class="form-control" name="l_name" type="text" required>
+              </div>
+               <div class="mb-3">
+                <label for="bookingid" class="form-label">Booking ID</label>
+                <input id="bookingid" class="form-control" name="bookingid" type="text" size="8" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="ratingInput" class="form-label">Rating</label>
+                <input id="ratingInput" class="form-control" name="rating" type="number" min="1" max="5" step="1" required>
+              </div>
+
+              <div class="d-grid">
+                <button class="btn btn-primary" type="submit">Submit Review</button>
+              </div>
+            </form>
+            </div>
+        </div>
+      </div>
+    </main>
+    <div id="footer-placeholder"></div>
+
+    <script src="bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Function to load and inject HTML
+      function includeHTML(file, targetId) {
+        fetch(file)
+          .then(response => response.text())
+          .then(html => {
+            document.getElementById(targetId).innerHTML = html;
+          });
+      }
+
+      // Load the Navbar
+      includeHTML('home_navbar.html', 'nav-placeholder');
+      
+      // Load the Footer
+      includeHTML('footer.html', 'footer-placeholder');
+    </script>
+  </body>
+</html>

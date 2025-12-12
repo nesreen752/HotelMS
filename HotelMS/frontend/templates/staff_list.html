@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Management Dashboard</title>
+    <link rel="stylesheet" href="bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+</head>
+
+<body>
+    
+    <header>
+      <div id="nav-placeholder"></div>
+    </header>
+
+    <main class="container mt-5 py-4"> 
+
+        <div class="card p-4 shadow-sm">
+            
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Staff Directory</h2>
+                
+                <div class="d-flex gap-2 align-items-center">
+                    
+                    <input 
+                        type="text" 
+                        id="staffSearch" 
+                        onkeyup="filterTable()" 
+                        class="form-control" 
+                        placeholder="Search Name, Email, or Phone..."
+                        style="max-width: 250px;" 
+                    />
+
+                    <select id="roleFilter" onchange="filterTable()" class="form-select me-2" style="max-width: 150px;">
+                        <option value="">All Roles</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Receptionist">Receptionist</option>
+                        <option value="Housekeeping">Housekeeping</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                    
+                    <a class="btn btn-primary" href="add_staff.html">
+                        <i class="fa-solid fa-user-plus me-1"></i> Add Staff
+                    </a>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table id="dataTable" class="table table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th id="nameHeader">Name</th>
+                            <th id="roleHeader">Role</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Salary</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1001</td>
+                            <td>Alice Johnson</td>
+                            <td>Manager</td>
+                            <td>(555) 123-4567</td>
+                            <td>alice.j@hotel.com</td>
+                            <td>$75,000.00</td>
+                            <td>
+                                <a href="staff_edit.html?id=1001" class="btn btn-warning btn-sm me-1">
+                                    <i class="fa-solid fa-pen-to-square"></i> Edit
+                                </a> 
+                                <a href="#" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete Alice Johnson?');">
+                                    <i class="fa-solid fa-trash-can"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>1002</td>
+                            <td>Robert Smith</td>
+                            <td>Receptionist</td>
+                            <td>(555) 987-6543</td>
+                            <td>robert.s@hotel.com</td>
+                            <td>$45,000.00</td>
+                            <td>
+                                <a href="staff_edit.html?id=1002" class="btn btn-warning btn-sm me-1">
+                                    <i class="fa-solid fa-pen-to-square"></i> Edit
+                                </a> 
+                                <a href="#" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete Robert Smith?');">
+                                    <i class="fa-solid fa-trash-can"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>1003</td>
+                            <td>Maria Garcia</td>
+                            <td>Housekeeping</td>
+                            <td>(555) 555-1212</td>
+                            <td>maria.g@hotel.com</td>
+                            <td>$38,000.00</td>
+                            <td>
+                                <a href="staff_edit.html?id=1003" class="btn btn-warning btn-sm me-1">
+                                    <i class="fa-solid fa-pen-to-square"></i> Edit
+                                </a> 
+                                <a href="#" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete Maria Garcia?');">
+                                    <i class="fa-solid fa-trash-can"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>1004</td>
+                            <td>David Lee</td>
+                            <td>Manager</td>
+                            <td>(555) 111-2222</td>
+                            <td>david.l@hotel.com</td>
+                            <td>$72,000.00</td>
+                            <td>
+                                <a href="staff_edit.html?id=1004" class="btn btn-warning btn-sm me-1">
+                                    <i class="fa-solid fa-pen-to-square"></i> Edit
+                                </a> 
+                                <a href="#" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete David Lee?');">
+                                    <i class="fa-solid fa-trash-can"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <div id="footer-placeholder"></div>
+
+    <script src="bootstrap.bundle.min.js"></script>
+
+    <script>
+        function filterTable() {
+            let searchInput = document.getElementById("staffSearch").value.toLowerCase();
+            let roleFilter = document.getElementById("roleFilter").value.toLowerCase();
+            let rows = document.querySelectorAll("#dataTable tbody tr");
+
+            rows.forEach(row => {
+                let textContent = row.textContent.toLowerCase();
+                // We need to check the Role specifically for the filter
+                let roleCell = row.cells[2].textContent.toLowerCase(); // Role is in the 3rd column (index 2)
+
+                // 1. Check if the row text contains the search input
+                let searchMatch = textContent.includes(searchInput);
+
+                // 2. Check if the row role matches the selected filter value
+                // If roleFilter is empty ('all roles'), it always matches (roleFilter.length === 0)
+                let roleMatch = roleFilter.length === 0 || roleCell.includes(roleFilter);
+
+                // Show the row only if BOTH conditions are true
+                row.style.display = (searchMatch && roleMatch) ? "" : "none";
+            });
+        }
+
+        // Function to load and inject HTML
+        function includeHTML(file, targetId) {
+            fetch(file)
+                .then((response) => response.text())
+                .then((html) => {
+                    document.getElementById(targetId).innerHTML = html;
+                });
+        }
+
+        // Load the Navbar
+        includeHTML("staff_navbar.html", "nav-placeholder");
+
+        // Load the Footer
+        includeHTML("footer.html", "footer-placeholder");
+    </script>
+</body>
+</html>
